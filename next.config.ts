@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://provided-beneath-assumed-alias.trycloudflare.com/:path*",
+        destination: "https://song-emerald-drums-stewart.trycloudflare.com/:path*",
 
 
 
