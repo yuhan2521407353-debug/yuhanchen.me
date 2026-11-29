@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://publisher-outcomes-firefox-value.trycloudflare.com/:path*",
+        destination: "https://provided-beneath-assumed-alias.trycloudflare.com/:path*",
 
 
 
