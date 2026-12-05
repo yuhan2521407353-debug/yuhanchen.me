@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://suburban-among-wooden-occasion.trycloudflare.com/:path*",
+        destination: "https://heritage-tops-garmin-freely.trycloudflare.com/:path*",
 
 
 

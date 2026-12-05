@@ -78,7 +78,7 @@ test("only the exact frontdesk host proxies to the authenticated origin, without
 
 
 
-  assert.match(source, /https:\/\/suburban-among-wooden-occasion\.trycloudflare\.com\/:path\*/);
+  assert.match(source, /https:\/\/heritage-tops-garmin-freely\.trycloudflare\.com\/:path\*/);
 
 
 
