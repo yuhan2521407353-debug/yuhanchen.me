@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://heritage-tops-garmin-freely.trycloudflare.com/:path*",
+        destination: "https://distributed-marina-kingdom-boolean.trycloudflare.com/:path*",
 
 
 
