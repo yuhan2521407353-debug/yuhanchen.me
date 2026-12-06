@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://distributed-marina-kingdom-boolean.trycloudflare.com/:path*",
+        destination: "https://ian-voting-handles-manufacturer.trycloudflare.com/:path*",
 
 
 
