@@ -97,7 +97,7 @@ export default function Home() {
                 <Image src="/muxiang.jpg" width={800} height={320} unoptimized alt="Lanterns and passersby on a stone street at sunset" />
               </a>
               <p className={styles.projectLead}>
-                Follow a lantern from a teahouse to the river. Explore a canal town in sunshine or rain, deliver pastries, and return home to a letter.
+                Follow the canal across town, stop for tea, and visit the northern lanes as residents return from work and light their windows.
               </p>
               <a className={styles.textLink} href="/muxiang.html">Play in browser <span lang="zh-CN">· 入巷漫游</span> <span aria-hidden="true">→</span></a>
             </article>
