@@ -97,7 +97,7 @@ export default function Home() {
                 <Image src="/muxiang.jpg" width={800} height={320} unoptimized alt="Lanterns and passersby on a stone street at sunset" />
               </a>
               <p className={styles.projectLead}>
-                Walk through a riverside town at dusk, talk to residents, and collect a seal from each of five shops.
+                Explore a riverside town at dusk. Sip tea, pet the cats, or take a boat past the lantern-lit pagoda.
               </p>
               <a className={styles.textLink} href="/muxiang.html">Play in browser <span lang="zh-CN">· 入巷漫游</span> <span aria-hidden="true">→</span></a>
             </article>
