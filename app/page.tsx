@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { experience, projects, technicalSkills } from "./data/portfolio";
 import { profile } from "./data/profile";
 import styles from "./portfolio.module.css";
@@ -87,6 +88,19 @@ export default function Home() {
                 <a className={styles.textLink} href={project.source}>View source on GitHub <span aria-hidden="true">↗</span></a>
               </article>
             ))}
+            <article className={styles.project}>
+              <div className={styles.projectHeading}>
+                <h3>Dusk Alley <span lang="zh-CN">· 暮巷</span></h3>
+                <p className={styles.date}>Dec 2026</p>
+              </div>
+              <a href="/muxiang.html" className={styles.gamePreview} aria-label="Explore Dusk Alley">
+                <Image src="/muxiang.jpg" width={800} height={320} unoptimized alt="Lanterns and passersby on a stone street at sunset" />
+              </a>
+              <p className={styles.projectLead}>
+                Walk through a riverside town at dusk, talk to residents, and collect a seal from each of five shops.
+              </p>
+              <a className={styles.textLink} href="/muxiang.html">Play in browser <span lang="zh-CN">· 入巷漫游</span> <span aria-hidden="true">→</span></a>
+            </article>
           </div>
         </section>
 

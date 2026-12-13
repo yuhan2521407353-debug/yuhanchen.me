@@ -467,3 +467,16 @@
     display: grid;
   }
 }
+
+.gamePreview {
+  display: block;
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gamePreview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
