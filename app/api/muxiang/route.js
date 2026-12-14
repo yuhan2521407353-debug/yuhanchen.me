@@ -33,11 +33,11 @@ export function OPTIONS(req){
 export async function POST(req){
   const reply=(body,status=200)=>Response.json(body,{headers:headers(req),status});
   if(!allowed(req))return reply({error:'origin'},403);
-  if(!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length'))>1500)return reply({error:'invalid'},400);
+  if(!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length'))>4096)return reply({error:'invalid'},400);
   let m;
   try{
     const text=await req.text();
-    if(text.length>1500)throw Error();
+    if(text.length>4096)throw Error();
     m=JSON.parse(text);
   }catch{return reply({error:'invalid'},400)}
   const client=ip(req);
@@ -82,5 +82,5 @@ export async function GET(req){
         if(other?.readyState===1&&other.bufferedAmount<16384&&isFrame(msg))other.send(JSON.stringify(msg));
       }catch{ws.close()}
     });
-  },{maxPayload:1200});
+  },{maxPayload:4096});
 }

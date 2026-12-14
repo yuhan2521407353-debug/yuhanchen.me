@@ -8,7 +8,20 @@ const validId = id => typeof id === 'string' && /^[A-F0-9]{20}$/.test(id);
 const clean = value => typeof value === 'string' ? value.replace(/[^一-鿿a-zA-Z0-9 _·-]/g, '').trim().slice(0, 16) : '';
 const tokenOK = t => typeof t === 'string' && /^[a-f0-9]{48}$/.test(t);
 const passwordHash = async (password, salt) => (await derive(password, salt, 32)).toString('hex');
-export const isFrame = a => Array.isArray(a) && a.length === 13 && a.slice(0,12).every(Number.isFinite)
+// A bounded social snapshot follows the original position frame. Accept old clients
+// during rolling deployments. Never use player text to construct HTML.
+function validSocial(v) {
+  if (!Array.isArray(v) || v.length !== 16) return false;
+  const int = (i,lo,hi) => Number.isSafeInteger(v[i]) && v[i]>=lo && v[i]<=hi;
+  const rows = (arr,limit,n) => Array.isArray(arr) && arr.length<=limit && arr.every(p=>
+    Array.isArray(p) && p.length===n && p.every(k=>Number.isFinite(k) && Math.abs(k)<1000));
+  return int(0,0,11) && int(1,-1,12) && int(2,0,24) && Number.isFinite(v[3])
+    && int(4,-1,6) && int(5,-1,2) && rows(v[6],7,4) && int(7,0,1e9)
+    && typeof v[8]==='string' && v[8].length<=100 && int(9,0,1e9)
+    && int(10,0,1e9) && int(11,0,3) && int(12,0,3) && Number.isFinite(v[13])
+    && rows(v[14],26,5) && int(15,-1,1000);
+}
+export const isFrame = a => Array.isArray(a) && (a.length === 13 || a.length === 14 && validSocial(a[13])) && a.slice(0,12).every(Number.isFinite)
   && typeof a[12] === 'string' && a[12].length <= 10 && Number.isSafeInteger(a[0]) && a[0] > 0;
 const dead = { error: 'gone' };
 const occupied = { error: 'full' };

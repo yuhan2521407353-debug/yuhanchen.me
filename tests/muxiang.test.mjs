@@ -38,3 +38,18 @@ test('Public room relay, guest leave, fresh session and expiry',async()=>{
   assert.equal((await call({op:'join',id})).error,'gone');
   assert.equal((await call({op:'list'})).rooms.length,0);
 });
+
+test('Pair-only snapshots accept chat, actions and outfit IDs with bounded input',async()=>{
+  const {call}=setup();
+  const host=await call({op:'create',title:'青禾'}),id=host.id;
+  const guest=await call({op:'join',id}), pair=guest.pair;
+  const social=[1,8,5,0,0,-1,[[1,2,0,0]],1,'你好',0,0,0,0,90,[],1];
+  const frame=[1,0,0,0,0,0,0,600,0,0,1,0,'同行',social];
+  const reader={...host,op:'sync',pair,frame:structuredClone(frame)};
+  await call({...guest,op:'sync',frame});
+  assert.deepEqual((await call(reader)).frame,frame);
+  social[8]='x'.repeat(101);
+  await call({...guest,op:'sync',frame});
+  assert.equal((await call(reader)).frame[13][8],'你好');
+  assert.equal(JSON.stringify(await call({op:'list'})).includes('你好'),false);
+});
