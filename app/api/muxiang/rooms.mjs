@@ -15,13 +15,13 @@ function validSocial(v) {
   const int = (i,lo,hi) => Number.isSafeInteger(v[i]) && v[i]>=lo && v[i]<=hi;
   const rows = (arr,limit,n) => Array.isArray(arr) && arr.length<=limit && arr.every(p=>
     Array.isArray(p) && p.length===n && p.every(k=>Number.isFinite(k) && Math.abs(k)<1000));
-  return int(0,0,11) && int(1,-1,12) && int(2,0,24) && Number.isFinite(v[3])
+  return int(0,0,13) && int(1,-1,12) && int(2,0,24) && Number.isFinite(v[3])
     && int(4,-1,6) && int(5,-1,2) && rows(v[6],7,4) && int(7,0,1e9)
     && typeof v[8]==='string' && v[8].length<=100 && int(9,0,1e9)
     && int(10,0,1e9) && int(11,0,3) && int(12,0,3) && Number.isFinite(v[13])
     && rows(v[14],26,5) && int(15,-1,1000);
 }
-export const isFrame = a => Array.isArray(a) && (a.length === 13 || a.length === 14 && validSocial(a[13])) && a.slice(0,12).every(Number.isFinite)
+export const isFrame = a => Array.isArray(a) && (a.length === 13 || (a.length === 14 || (a.length === 15 && typeof a[14] === 'string' && a[14].length <= 12288 && /^[A-Za-z0-9+/]+={0,2}$/.test(a[14]))) && validSocial(a[13])) && a.slice(0,12).every(Number.isFinite)
   && typeof a[12] === 'string' && a[12].length <= 10 && Number.isSafeInteger(a[0]) && a[0] > 0;
 const dead = { error: 'gone' };
 const occupied = { error: 'full' };

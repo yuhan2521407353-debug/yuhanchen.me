@@ -53,3 +53,17 @@ test('Pair-only snapshots accept chat, actions and outfit IDs with bounded input
   assert.equal((await call(reader)).frame[13][8],'你好');
   assert.equal(JSON.stringify(await call({op:'list'})).includes('你好'),false);
 });
+
+test('World snapshots remain optional, bounded and private to a matched pair',async()=>{
+  const {call}=setup();
+  const host=await call({op:'create',title:'江南'}),guest=await call({op:'join',id:host.id});
+  const social=[13,0,0,0,-1,-1,[],0,'',0,0,0,0,55,[],-1];
+  const frame=[1,0,0,0,0,0,0,660,0,0,1,0,'甲',social];
+  const data='ABCD'.repeat(1860);
+  await call({...host,pair:guest.pair,op:'sync',frame:[...frame,data]});
+  const read={...guest,op:'sync',frame};
+  assert.equal((await call(read)).frame[14],data);
+  await call({...host,pair:guest.pair,op:'sync',frame:[...frame,data+data]});
+  assert.equal((await call(read)).frame[14],data);
+  assert(!JSON.stringify(await call({op:'list'})).includes(data));
+});
