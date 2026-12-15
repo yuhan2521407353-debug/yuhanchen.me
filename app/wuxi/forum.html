@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>雾溪吧_贴吧</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#0000bc;--line:#c9d3e4;--pale:#eff4ff;--xp:linear-gradient(#4090ff,#0455de 14%,#1262ee 60%,#0552d0 92%,#043cb0)}
+body{margin:0;font:14px/1.55 Arial,SimSun,"宋体",sans-serif;color:#111;background:#2169d3}
+a,.link{color:var(--blue);cursor:pointer;text-decoration:underline}
+a:hover,.link:hover{color:#e00}
+button,input,select,textarea{font:inherit;color:inherit}
+input,textarea,select{border:1px solid #7f9db9;background:white;padding:3px 5px;min-width:0;border-radius:0}
+button{border:0;padding:0;background:none;cursor:pointer}
+button:disabled{filter:grayscale(1);opacity:.52;cursor:default}
+.btn{border:1px solid #003b78;border-radius:3px;background:linear-gradient(#fff,#eeeee7 74%,#d6d2c1);box-shadow:inset 0 0 0 1px white;padding:2px 13px;white-space:nowrap}
+.btn:hover{box-shadow:inset 0 0 0 2px #ffca62}
+.btn:active{background:#dcdcd5}
+:focus-visible{outline:2px dotted #125fc3;outline-offset:1px}
+#desktop{height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 90% 35% at 28% 104%,#52950b 70%,transparent 70.5%),radial-gradient(ellipse 80% 30% at 90% 97%,#82ac19 76%,transparent 77%),linear-gradient(#145cd3,#7fc8ff 65%,#cdeafb)}
+#browser{display:flex;flex:1;flex-direction:column;min-height:0;background:#ece9d8;border:2px solid #0953cb}
+#desktop.small #browser{width:min(1040px,94vw);margin:3vh auto;border-radius:7px 7px 0 0;overflow:hidden;box-shadow:3px 6px 18px #003b7f9f}
+#desktop.min #browser{visibility:hidden}
+#deskicon{position:absolute;top:12%;left:4%;color:white;text-shadow:1px 1px #000;font-size:14px;display:none}
+.min #deskicon{display:block}
+.bar,.tool,.address,.menu,.status,#taskbar{font:13px/1.3 Tahoma,SimSun,sans-serif;display:flex;align-items:center;flex:none;gap:4px;user-select:none}
+.bar{background:var(--xp);height:28px;color:white;font-weight:bold;text-shadow:1px 1px 1px #00247f;padding:0 4px}
+.grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win{width:21px;height:21px;border:1px solid white;border-radius:3px;box-shadow:inset 1px 1px 2px #c6e3ff;background:linear-gradient(135deg,#71abff,#0940c3);font:bold 16px/17px Arial;color:white}
+.win:last-child{background:linear-gradient(135deg,#ff9673,#d7320d 68%)}
+.win:hover{filter:brightness(1.15)}
+.menu,.tool,.address{border-bottom:1px solid #b7b7a8;box-shadow:0 1px white;padding:1px 5px;gap:2px}
+.menu button,.tool button,.address button{padding:2px 6px;display:inline-flex;gap:4px;align-items:center}
+.menu button:hover,#popup a:hover,#popup button:hover{background:#316ac5;color:white}
+.tool button:not(:disabled):hover,.address button:hover{outline:1px solid #b7b7ad;background:#ffffff50;box-shadow:1px 1px white inset}
+.divider{width:2px;border-left:1px solid #bbb9aa;border-right:1px solid white;height:23px;margin:0 3px}
+.ico{vertical-align:middle;flex:none;filter:drop-shadow(0 1px 0 #fff8)}
+.address{padding:2px 8px;gap:6px}
+.address label{color:#444}
+#url{font:14px Arial;flex:1;width:0;padding:1px;border:none;outline:none}
+.location{background:white;display:flex;align-items:center;gap:3px;border:1px solid #7f9db9;height:23px;padding:1px 2px}
+.location:focus-within{outline:1px solid #3277d8}
+.status{font-size:12px;gap:5px;padding:2px 6px;border-top:1px solid #9f9f96}
+.status span{border-left:1px solid #aaa99e;padding-left:8px;min-width:15%}
+#taskbar{height:32px;background:linear-gradient(#4696ff,#2062dc 13%,#245edb 85%,#1846ae);gap:3px;color:white;position:relative}
+#taskbar button{height:26px;display:flex;align-items:center;gap:6px;background:linear-gradient(#538bfa,#3978ef);border-radius:3px;box-shadow:1px 1px 2px #16368c,inset 0 1px #a1cfff;max-width:175px;flex:1;min-width:0;padding:0 8px}
+#taskbar button:hover{filter:brightness(1.15)}
+#taskbar button.on{background:#1a50ba;box-shadow:inset 1px 1px 3px #0e3285}
+#taskbar #start{height:100%;flex:none;padding:0 20px 0 10px;border-radius:0 16px 16px 0;background:linear-gradient(#95cf81,#4caa42 16%,#368b2b 76%,#277f28);font:italic bold 17px SimSun,sans-serif;text-shadow:1px 1px #224924;margin-right:6px}
+#clock{margin-left:auto;background:linear-gradient(#1ba5ee,#0b90e3);padding:0 14px;border-left:1px solid #0654ad;height:100%;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#popup{position:fixed;z-index:10;background:#fff;border:1px solid #818181;box-shadow:3px 3px 4px #0004;padding:3px;min-width:174px;font-size:13px}
+#popup>*{display:block;text-align:left;width:100%;padding:4px 14px;text-decoration:none;color:#000}
+main{flex:1;min-height:0;overflow:auto;scrollbar-color:#a7c5eb #f0f2fb;background:white;position:relative}
+.wrap{width:min(1150px,97%);margin:0 auto;padding:12px 0 24px}
+#mast{display:flex;align-items:center;gap:30px;margin:0 8px 8px}
+.brand{display:inline-flex;align-items:center;color:#d50000;font:900 30px/1 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-2px;text-decoration:none;white-space:nowrap}
+.brand strong{font:bold 25px SimSun,serif;margin:18px 0 0 12px;letter-spacing:1px}
+.brand svg{width:47px;height:50px;align-self:flex-end;margin:-10px -2px 0}
+#find{flex:1;max-width:540px;font-size:13px}
+#find nav{word-spacing:10px;font-size:14px;margin-bottom:3px}
+#find div{display:flex;gap:6px}
+#find input{flex:1;box-shadow:inset 1px 1px 2px #aaa9;border-color:#888;height:28px;font:16px Arial,SimSun,sans-serif}
+#find small{display:block;margin-top:3px;font-size:12px;color:#333}
+#find label{margin-right:10px}
+#find small input{vertical-align:middle;box-shadow:none;height:auto;margin:0 3px 2px 0}
+#account{margin-left:auto;text-align:right;font-size:12px;align-self:flex-start;line-height:2}
+.crumb{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;padding:2px 4px}
+.strip{display:flex;align-items:center;justify-content:space-between;padding:3px 9px;background:#060694;color:white;font-size:13px}
+.strip a{color:white}
+.strip strong{font:bold 17px SimSun,serif}
+.strip .counts{margin-left:16px;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:12px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:400;text-align:left}
+.topics{font-size:13px;table-layout:fixed}
+.topics th{background:#eeeee2;color:#444}
+.topics tr:nth-child(odd){background:#f4f4f4}
+.topics tr:hover td{background:#fff9d7}
+.topics td,.topics th{padding:4px 5px;line-height:1.55;vertical-align:middle}
+.topics td:nth-child(3){font-size:14px;overflow-wrap:anywhere}
+.topics :is(th,td):nth-child(-n+2){width:56px;text-align:center;color:#555}
+.topics :is(th,td):nth-child(4){width:118px}
+.topics :is(th,td):nth-child(5){width:142px}
+.topics td:nth-child(n+4){font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topics td a:visited{color:#551a8b}
+.red{color:#ce0000}
+.pin{font-size:12px;margin-left:6px;color:red}
+aside{font-size:13px}
+aside h3,.sub{font-size:14px;padding:3px 8px;background:#eee;margin:0 0 5px}
+aside h3:not(:first-child){margin-top:14px}
+aside p{padding:0 8px;margin:6px 0;line-height:1.8}
+aside a{display:inline-block;margin-right:6px}
+.sideitem{display:block;padding:3px 7px}
+.sideitem svg{margin-right:5px}
+.pages{text-align:center;padding:13px 4px;font:14px Arial,SimSun,sans-serif}
+.pages a,.pages b{display:inline-block;margin:0 5px;padding:4px}
+footer{border-top:1px solid #ddd;text-align:center;font-size:12px;color:#666;padding:12px 0;line-height:1.9}
+h1,h2,h3,p{margin:0}
+.thead,.path{border:1px solid var(--line);padding:5px 10px;background:#e8edfa;font-size:16px}
+.path{background:#eff5fb;font-size:13px;color:#555}
+.path b{font-size:18px;color:#b00}
+.floor{display:grid;grid-template-columns:165px minmax(0,1fr);border:1px solid #dce0e8;border-top:none;min-height:68px}
+.who{padding:10px;background:#f4f6ff;border-right:1px solid #dce0e8;font-size:13px;overflow-wrap:anywhere}
+.who a{text-decoration:none}
+.body{padding:9px 14px 5px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font:12px/1.5 Arial,SimSun,sans-serif;color:#777;text-align:right;margin-top:8px;white-space:normal}
+.meta button{margin-left:12px}
+.editor{padding:15px;background:#f4f6ff;border:1px solid #d2dbed;margin:10px 0}
+.editor textarea{display:block;width:100%;margin:8px 0}
+.editor input{width:140px}
+.editor small{color:#555}
+.paper{max-width:850px;margin:12px auto 20px}
+.paper h1{text-align:center;font:normal 23px SimSun,serif;margin:18px auto}
+.paper table{margin:12px 0}
+.paper :is(td,th){border:1px solid #999;padding:4px 12px;width:33%}
+.paper th{background:#eee}
+.paper tr:hover{background:#efefff}
+.paper a.name{color:#161616;text-decoration:none;display:block}
+.paper a.name:hover{text-decoration:underline;color:#00c}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:10px 0}
+.filters input{width:155px}
+.filters b{color:#b00}
+.notice{max-width:850px;margin:16px auto;border:1px solid #bfcfde}
+.notice>header{background:linear-gradient(#2e72ab,#164c89);color:white;padding:9px 16px;font:24px SimSun,serif;letter-spacing:3px}
+.notice nav{padding:5px 12px;background:#dceafa;word-spacing:12px}
+.notice article{padding:18px 5%;min-height:300px;line-height:2;font-size:16px}
+.notice h1{text-align:center;color:#b00;font:23px SimSun,serif;margin-bottom:12px}
+.queue{padding:4px 12px;background:#fff5cf;color:#805518}
+.photo{float:left;width:122px;height:150px;margin:6px 20px 6px 0;border:1px solid #aaa;background:#eee;display:grid;place-content:center;font:12px SimSun;color:#777;text-align:center;justify-items:center;gap:10px}
+.note{padding:10px 0;color:#666;font-size:13px}
+.links{margin:12px 0;line-height:2.1}
+.chat{border:3px solid #6ec2ef;background:#ddf4ff;border-radius:6px;max-width:685px;margin:20px auto;font:14px/1.65 Arial,SimSun,sans-serif}
+.chat h2{font-size:15px;background:linear-gradient(#90d9ff,#4ba7e9);padding:8px}
+.chat section{background:white;margin:7px;padding:12px}
+.chat p{margin:0 0 10px 14px}
+.chat span{color:#0000c0}
+.chat span:nth-of-type(even){color:green}
+.empty{text-align:center;padding:35px;color:#666}
+@media(max-width:900px){
+#account,.tool .extra,.counts{display:none}
+.layout{display:block}
+aside{border-top:1px solid #ccc;padding-top:10px}
+aside .sideitem{display:inline-block}
+.topics :is(td,th):last-child{display:none}
+.wrap{width:98%}
+}
+@media(max-width:650px){
+#desktop.small #browser{width:100%;margin:0}
+.menu,.tool,.status,.address label,.topics :is(td,th):first-child,.topics :is(td,th):nth-child(4),.brand strong,#find small,.strip .optional,.win:nth-last-child(2){display:none}
+.bar{height:26px;font-size:12px}
+.address{padding:3px}
+.wrap{padding:6px 0;width:97%}
+#mast{margin:3px 0 7px;gap:8px;align-items:flex-end}
+.brand{font-size:19px;align-self:center}
+.brand svg{width:32px;height:35px;margin:0 -1px}
+#find nav{font-size:13px;word-spacing:3px}
+#find div{gap:3px}
+#find .btn{padding:1px 6px}
+#find input{width:64px;min-width:0}
+.crumb{font-size:12px;gap:4px}
+.strip{font-size:12px}
+.topics :is(td,th):nth-child(2){width:41px;white-space:nowrap}
+.topics td{padding:7px 3px}
+.topics td:nth-child(3){font-size:15px}
+.floor{grid-template-columns:86px minmax(0,1fr)}
+.who{padding:8px 4px;font-size:12px}
+.body{padding:7px}
+#taskbar button{font-size:12px;gap:3px;padding:0 4px}
+#taskbar #start{font-size:14px;padding:0 8px;margin:0}
+#clock{padding:0 6px}
+#clock svg{display:none}
+.paper :is(td,th){padding:5px}
+.notice article{font-size:14px}
+.photo{width:80px;height:105px}
+}
+</style></head>
+<body>
+<div id="desktop">
+<button id="deskicon" data-go="home">🌐<br>雾溪吧</button>
+<div id="browser">
+<div class="bar"><span data-icon="ie"></span><div class="grow" id="caption"></div><button class="win" data-action="min" title="最小化">_</button><button class="win" data-action="size" title="还原或最大化">□</button><button class="win" data-action="min" title="回到桌面">×</button></div>
+<div class="menu" id="menus"></div>
+<div class="tool" id="tools"></div>
+<form class="address" id="address"><label for="url">地址(D)</label><div class="location grow"><span data-icon="ie"></span><input id="url" autocomplete="off" aria-label="模拟地址栏，可输入人名或帖子标题"></div><button><span data-icon="go"></span>转到</button></form>
+<main id="screen" tabindex="-1"><div class="wrap" id="app"></div></main>
+<div class="status"><i data-icon="ie"></i><div class="grow" id="status">完成</div><span>《千禧网络怪谈》同人存档</span><span>🌐 Internet</span></div>
+</div>
+<div id="taskbar"><button id="start" data-menu="开始"><i data-icon="flag"></i>开始</button><button data-go="home"><i data-icon="ie"></i><span class="grow">雾溪吧</span></button><button data-go="list"><i data-icon="doc"></i><span class="grow">回来的人</span></button><button data-go="chat"><i data-icon="chat"></i><span class="grow">消息记录</span></button><div id="clock"><i data-icon="sound"></i>15:14</div></div>
+</div>
+<div id="popup" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(key,label)=>`<a href="#${esc(key)}">${esc(label)}</a>`;
+
+
+// Dates, names and short headings follow visible frames. Dialogue is fan-written.
+const episodes=['BV187yQzZEDW','BV1G2yoz5EF5','BV1Pq1zznE45','BV1Pq1zznEm7','BV1wykCznE3Z','BV1pkkCzQE94','BV1AkkCzQEeg','BV1y6CbzSE2E','BV1w1Cbz7ESd','BV1A1Cbz7EgX','BV1CCCbzmEMV','BV1CCCbzmEbt','BV1miCbzpEKc','BV1UeCbz9ET9','BV1MeCbzRET8','BV11zCbznEvV','BV1A9CdzdEFC','BV1x2CdzhEog','BV1K2CdzhEUD'];
+const source=(n,t=0)=>`<a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/${episodes[n-1]}/?t=${t}">第${n}期${t?' '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):''}</a>`;
+const entries=[
+[1101,'曹红'],[1103,'李红 陈志强'],[1105,'范小春'],[1106,'曹建怡'],[1107,'严英'],[1109,'董华 王浩'],[1110,'唐永杰 熊浩明'],
+[1115,'侯梅伟'],[1116,'周远华 崔德'],[1117,'方华 李华 付华雨'],[1118,'谭福 徐新'],[1119,'胡春德 孙涛小'],[1120,'邹家国 薛兰静'],[1121,'林晓东'],[1122,'黄志刚 邓丽萍'],[1123,'唐建军'],
+[1127,'胡海全 吴秀珍 白桂兰 韩建平 田桂英 周润康'],[1129,'彭凯 梁嘉豪']
+].flatMap(([day,people])=>people.split(' ').map(name=>({day:day-1100,name,status:name==='周润康'?'失踪':['林晓东','彭凯','梁嘉豪'].includes(name)?'正在回来':'已回来'})));
+const notices={
+'陈志强':[3,'男，1980 年 5 月生。住在雾溪县城关镇，身高约 172 厘米，偏瘦，短发。','11 月 3 日晚饭后出了门，只说去镇上。家里人一直等到天亮，没见他回来。表弟在雾溪吧留过帖子。',16,427],
+'苏雨':[17,'女，1988 年 3 月 14 日生，雾溪师范专科学校学前教育专业二年级学生。身高约 160 厘米，偏瘦，长发。','失联前穿粉色外套、牛仔裤和白色运动鞋。母亲周女士在找她。网络上流传的两份启事里，照片显示不出来。',2,176],
+'王浩':[9,'男，二中学生。','11 月 9 日失去联系。姐姐在雾溪吧发了帖子，想问问那几天有谁还和他聊过天。',9,255],
+'林晓东':[21,'男，大学生。','11 月 21 日之后，寻人页上的文字开始重复。名单每天都在增加，只有他名字后面那一栏没有变。',7,38],
+'周润康':[27,'男，1990 年生，学生，短发。','11 月 27 日的名单上，其他人的状态都一样。只有这一行写着失踪。',16,0],
+'彭凯':[29,'男，网名阿凯。','11 月 29 日的聊天记录里，阿凯把新添的两行发给了群里的朋友。第一行是他自己。',17,285],
+'梁嘉豪':[29,'11 月 29 日新增记录。','名字出现在彭凯的下一行，两人的状态相同。其余资料暂缺。',17,285]
+};
+const rules=['过了三点十四分，听见背后叫你的名字也别转头。','回来的人向你打听日子，就让他自己去翻日历。','雾里兜了一圈又到老地方，留在原地，等看得清路再走。','路边亮着多少盏灯，别去算。','有人说「我在」，别接他的话。','头像旁边写着「离开」时，跟你打字的另有其人。'];
+const taboo=['这几行字自己记住，不要往外传。','雾里面就算有门，也别敲。','有人回来了，托你寻东西，别应承。','别拿他的名字当进门的口令。','他在什么地方，别问。','谁破了例，谁就得留下。'];
+const posts=[];
+function post(id,day,time,views,title,who,body,replies,refs=[],pin=''){
+ posts.push({id,day,time,views,title,who,body,replies:replies.map(l=>{let [who,...text]=l.split('|');return {who,text:text.join('|')}}),refs,pin});
+}
+post('welcome',1,'10:25',5023,'【公告】雾溪吧吧规及新人报到专帖','雾溪人家','本地的，在外地念书的，都来报个到吧。找人的帖子请写清楚最后一次见到的地方。不要在楼里留家里的电话号码。',[
+'桥头小卖部|城关的占个座。','紫色风铃|二中毕业的有几个？','小城故事|楼上哪一届啊，我07年的。','雾溪小妖精|人在外地，每天回来看看。','雾溪人家|找人的帖子我都先加精了。有结果记得回来报个信。'],[],'置顶');
+post('fog',20,'18:27',4671,'【提醒】这几天雾大，晚归的进来看一下','城北老吴','我跑了十多年夜班，这两天这条路走得心里发毛。有个坐到终点站的小伙子下车前塞了张纸给我。上面的字我照意思打出来。\n\n'+rules.map((r,i)=>i+1+'．'+r).join('\n'),[
+'风一样的男子|吴师傅你又拿我们开涮啊？','城北老吴|平时我开玩笑，今天没有。','222.183.41.*|那他下车以后往哪走了','城北老吴|我也想知道。后视镜里就一排灯。','紫色风铃|第四条我知道。小时候我外婆也不让数。','过路的|我刚从城北回来，车站的钟又停了。','夜猫|还有一张纸吗？我在别的地方见过六条，和这六条不一样。','城北老吴|没有了。纸我夹在行车证里，刚才翻出来是张空白车票。'],[[2,441]],'置顶');
+post('rain',17,'19:56',2873,'【寻人】雾溪师专的同学有认识苏雨的吗','紫色风铃','幼教二年级，长头发，穿粉红外套。她妈妈下午来了一趟宿舍，把她晾在外面的衣服收了，又挂回去了。谁见过她，麻烦来这里回个话。',[
+'小布丁|我在校门口看过那张寻人启事。','雾溪小妖精|照片怎么是个红叉？','紫色风铃|我换了两个网吧了，都打不开。','夜猫|她是不是用小雨这个名字？','紫色风铃|你认识？','夜猫|她刚还在跟我说话。','小布丁|那快问在哪啊！！','夜猫|我问了。她的自动回复说她不在。','夜猫|底下又跟了一句，说她在。'],[[2,176],[15,360]],'精');
+post('door',21,'03:15',1204,'外头有人敲门','198.51.100.*','外头有人敲门',[
+'198.51.100.*|敲了得有十分钟了。一下，停半天，又一下。','爱睡觉的鱼|先别开，看看猫眼。','198.51.100.*|看不到。我家是两扇木门。','198.51.100.*|是我哥。他说他钥匙落屋里了。','雾溪小妖精|你先打他手机。','198.51.100.*|打了。','198.51.100.*|在我床底下响。','爱睡觉的鱼|楼主？','198.51.100.*|现在换我敲了'],[[9,326]]);
+post('chen',5,'20:12',3460,'【寻人】我表哥陈志强11月3号失踪 有见过的请联系','城关小强','我哥三号晚上说去趟镇上，碗都没来得及收。后来手机就打不通。他人高高瘦瘦，喜欢把袖口往上折。城关附近的朋友帮忙打听一下。',[
+'雾溪人家|顶上来，愿早日团聚。','桥头小卖部|是不是常来买白沙那个？','城关小强|是。他还欠你两块钱，说好第二天给的。','桥头小卖部|钱昨天给了啊。','城关小强|你看清人了没有？几点？','桥头小卖部|我没见着人。早上开门，两块钱夹在门缝里。','夜猫|县里的寻人网也贴了，照片这边看不见。','城关小强|谢谢。我妈这两天一听见摩托车响就往外跑。','203.0.113.*|我在'],[[2,398],[5,607],[16,427]],'精');
+post('school',11,'13:02',2089,'【求助】雾溪最近怎么了 好几个人不见了','雾溪小妖精','这个月光我们镇就贴了好几张寻人的纸，都是家里人到处在找。隔壁镇也是这样吗？谁知道出了什么事？',[
+'222.183.41.*|沙发','南街小子|我舅妈摆摊的地方昨天又贴一张。','潜水好多年|楼主先把听来的和亲眼见的分开说吧。','雾溪小妖精|师专门口一张，汽车站一张，菜市场那边两张。菜市场两张不是同一个人。','城北老吴|晚上尽量搭个伴吧。雾大，有时候隔一条马路都看不清人。','小城故事|昨天我妈还叫我早点回去，今天她说没给我打过电话。','桥头小卖部|这楼里说的几个人，有的已经回来了。','雾溪小妖精|真的？那为什么家里人还在贴？','桥头小卖部|……你自己去看那张表。','夜猫|表的地址呢？','203.0.113.*|你们看见我了吗'],[[1,224],[1,233]],'精');
+post('wang',10,'08:20',1534,'【寻人】我弟王浩 11月9号不见了','雨纷纷','有没有这几天和我弟弟聊过的朋友？把他说过的话告诉我就行。他最近什么事都不肯跟家里讲。',[
+'二中小胖|高二那个王浩？','雨纷纷|对。你和他一个班的吗？','198.51.100.*|顶','二中小胖|周一他桌子上还放着早饭，我以为他上操去了。','雨纷纷|他周日晚上就没回家。','二中小胖|我去问下值日的。'],[[9,255]]);
+post('bridge',20,'17:11',943,'石桥那边今天还让过车不？','老桑塔纳','明早要送货去城北，平时都走石桥。听说那头修路，有知道情况的吗？',[
+'桥头小卖部|没挖路，雾大。','城北老吴|你朝北走能过，回来的时候绕一下。','老桑塔纳|啥时候改单行了？','城北老吴|没改。你听我的。'],[[16,261]]);
+post('net',20,'12:02',886,'网吧包夜的进，昨晚谁动了我电脑','半支烟','我就下去买了个炒粉，回来桌面多了个名单.txt，里面一堆人名。你们谁忘了拷走？',[
+'菜鸟也疯狂|重启，还原精灵。','半支烟|试了两次。每次重启都多一行。','夜猫|最后一个是谁？','半支烟|刚开始是薛兰静。现在是林晓东。','阿凯|先别删，我也有一份。'],[[6,99],[7,38]]);
+post('yesterday',19,'16:36',791,'停电通知  城南片区明早检修','雾溪人家','居委会门口新贴的通知，明天上午八点到十一点，城南一带停电。家里开冰柜的注意了。',[
+'桥头小卖部|谢了！','爱睡觉的鱼|终于有理由不去机房了 ^_^','苹果核|奇怪，明明没电，对面那家窗子一直是蓝的。']);
+post('music',18,'21:10',658,'谁会弄QQ空间的背景啊 在线等','小布丁','我选的粉色模板，自己看没问题。同学说进我空间一片白，只能看见留言板。',[
+'菜鸟也疯狂|换IE，清一下缓存试试。','小布丁|好了。怎么多了十几条留言，时间全是凌晨三点。','菜鸟也疯狂|是不是你自己刷的。。。','小布丁|名字是我，头像也是我。']);
+post('bus',18,'14:30',521,'求县城到师专的末班车时间','风一样的男子','周五回来，六点四十能赶上吗？',[
+'紫色风铃|冬令时六点半就没了。','风一样的男子|谢啦，那我叫同学接一下。','城北老吴|桥边还有一块旧站牌，别在那儿等。']);
+post('glitch',21,'03:14',125,'我在雾里','203.0.113.*','我沿着墙一直走，每过一个拐角都看见我家门口的鞋架。第三回经过，我听见屋里也有脚步声。我走它就走，我停它也停。',[
+'203.0.113.*|都回来了','203.0.113.*|你们看见我了吗','夜猫|网页上其他字怎么都变成问号了？','203.0.113.*|我在里面。'],[[2,346],[2,352]]);
+post('lights',17,'21:20',715,'有住河边的么，对面新装路灯了？','南街小子','昨晚对岸多了一串黄灯，挺好看的。今天带相机来，一盏也没拍到。',[
+'老桑塔纳|对面是水田啊兄弟。','南街小子|可能是倒影。','爱睡觉的鱼|倒影的话，你这边的灯呢？']);
+post('meet',16,'12:21',328,'二中03届的都来留个脚印！！！','小城故事','过年要不要回母校聚聚，老班说他还留着当年的点名册。',[
+'苹果核|算我一个！','半支烟|老班还记得咱们吗','小城故事|记得。他说咱班46个人，每次点名都能答到47个。']);
+post('weather',16,'07:43',385,'今天的雾比昨天还大，有图','早起的虫','刚才站阳台上拍的。算了，传上来只有一个白框。',[
+'紫色风铃|我这边也是。','早起的虫|你点开看右下角。','紫色风铃|那不是你家的阳台吗？你在哪儿拍的？']);
+post('date',15,'15:14',574,'电脑日期总是慢一天','菜鸟也疯狂','换了主板电池也不行。开机是对的，一到下午三点十四就退回昨天。',[
+'阿凯|把自动同步关掉。','菜鸟也疯狂|关了。这回是群里每个人的时间都慢一天。']);
+post('book',14,'17:00',230,'求购一本旧版雾溪县志','松间月','书店只剩新版了，想找有老地图那一版，借我复印几页也行。',[
+'城北老吴|去图书馆二楼。','松间月|去过了，讲雾的那两页让人撕了。'],[[12,589]]);
+post('cat',13,'20:00',186,'谁家的小白猫在车站，快来领','苹果核','蓝项圈，尾巴尖是黑的，很乖。我给它买了根火腿肠。',[
+'爱睡觉的鱼|是我家的！我这就去。','爱睡觉的鱼|接到了，谢谢楼主！','苹果核|那我腿上这个是谁家的……']);
+post('cafe',12,'22:10',357,'城南网吧通宵多少钱','二中小胖','我们这边机房要重装系统，有没有便宜点的？',[
+'半支烟|八块，带一瓶水。','二中小胖|谢了大哥。']);
+post('lost',10,'07:50',409,'捡到一串钥匙  认领的进','桥头小卖部','石桥边捡的，钥匙上挂了个塑料牌，报上面写的名字就能拿。',[
+'城北老吴|老兄你再看一眼。','桥头小卖部|刚看了，牌上怎么是我的名字。']);
+post('dial',9,'10:02',228,'电信的宽带是不是又断了','小布丁','能上贴吧，别的网站都不行。',[
+'菜鸟也疯狂|你看的是快照吧。','小布丁|快照也能回帖吗？']);
+post('home',8,'23:12',244,'在外地读书的最想念雾溪哪样小吃？','雾溪小妖精','我先来，汽车站对面的馄饨。',[
+'小城故事|菜市场拐角的豆花。','城关小强|我哥煮的面。']);
+post('cache',7,'09:30',128,'怎么才能看到被删掉的帖子','潜水好多年','前天收藏的一个帖子今天再开就没了，还能找回来吗？',[
+'夜猫|搜标题，点网页快照。','潜水好多年|找到了。怎么还有明天的回复……']);
+
+
+const icons={
+ie:'<text x="2" y="21" font-family="Arial" font-weight="900" font-style="italic" font-size="29" fill="#0975cd">e</text><ellipse cx="12" cy="13" rx="13" ry="5" transform="rotate(-42 12 13)" fill="none" stroke="#f7b925" stroke-width="1.6"/>',
+back:'<circle cx="12" cy="12" r="10.6" fill="url(#g)" stroke="#31822e"/><path fill="white" d="M4 12l8-7v4.6h7v4.8h-7V19z"/>',
+go:'<rect x="1" y="1" width="22" height="22" rx="3" fill="url(#g)"/><path fill="white" d="M20 12l-8-7v5H5v4h7v5z"/>',
+doc:'<path fill="white" stroke="#41648c" d="M4 1h11l5 5v17H4z"/><path fill="#dce8f7" stroke="#41648c" d="M15 1v5h5M7 10h10M7 13h10M7 16h10M7 19h7"/>',
+star:'<path fill="#ffcb37" stroke="#d98719" d="M12 1l3.3 7 7.7 1-5.5 5.4 1.3 7.6-6.8-3.5L5.2 22l1.3-7.6L1 9l7.7-1z"/><path fill="#fff5a3" d="M12 3v10L3 10l6-.7z"/>',
+house:'<path fill="#ffe5a2" stroke="#825121" d="M4 10v12h16V10L12 3z"/><path d="M1 12L12 2l11 10" fill="none" stroke="#bc4b23" stroke-width="3"/><path d="M9 22v-9h6v9" fill="#3d8edf"/>',
+glass:'<circle cx="9" cy="9" r="7" fill="#b7e5ff" stroke="#44698d" stroke-width="2"/><path d="M14 14l8 8" stroke="#174981" stroke-width="4"/><path d="M5 9q0-4 5-4" stroke="white" fill="none" stroke-width="2"/>',
+chat:'<path fill="#f7fbff" stroke="#1365b4" d="M1 3h22v14H11l-6 5v-5H1z"/><path stroke="#2380b8" stroke-width="2" d="M5 8h14M5 12h9"/>',
+flag:'<g transform="skewY(-7)"><path fill="#f45018" d="M2 5h9v9H2z"/><path fill="#96d41c" d="M13 5h9v9h-9z"/><path fill="#3da5fa" d="M2 16h9v8H2z"/><path fill="#ffcb1e" d="M13 16h9v8h-9z"/></g>',
+sound:'<path fill="#ffdb50" stroke="#996511" d="M2 9h4l7-6v18l-7-6H2z"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M16 8q3 4 0 8M19 5q6 7 0 14"/>'
+};
+icons.refresh=icons.doc+'<path d="M7 13a5 5 0 1 1 3 4" fill="none" stroke="#3a9c29" stroke-width="2.6"/><path fill="#3a9c29" d="M4 10l6 4-6 2z"/>';
+icons.forward='<g transform="translate(24) scale(-1 1)">'+icons.back+'</g>';
+const icon=(id,w=18)=>`<svg class="ico" aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24">${icons[id]}</svg>`;
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#b6ec83"/><stop offset=".6" stop-color="#49a938"/><stop offset="1" stop-color="#258023"/></linearGradient></defs></svg>');
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,el.dataset.icon==='flag'?21:16));
+$('#deskicon').innerHTML=icon('ie',42)+'<br>雾溪吧';
+const menus={
+'文件':['home|打开雾溪吧','notice|打开寻人信息网','!min|关闭窗口'],
+'编辑':['!find|查找帖子或人名','list|在名单中查找'],
+'查看':['!refresh|刷新','bad|编码　自动选择','home|编码　简体中文 (GB2312)','!size|全屏 / 还原'],
+'收藏夹':['home|雾溪吧','p/chen|陈志强_雾溪吧','n/陈志强|寻人启事_陈志强','list|回来的人','n/苏雨|寻人启事_苏雨','bad|雾溪吧_网页快照'],
+'工具':['chat|消息记录','list|名单.txt','!clear|清空本机回帖…'],
+'帮助':['about|关于雾溪吧','about|原片与存档说明'],
+'开始':['home|雾溪吧','list|回来的人','notice|雾溪县寻人信息网','chat|消息记录','bad|乱码快照','about|关于此存档']};
+$('#menus').innerHTML=Object.keys(menus).slice(0,6).map((m,i)=>`<button data-menu="${m}">${m}(${'FEVATH'[i]})</button>`).join('');
+$('#tools').innerHTML=[['back','back','后退'],['forward','forward',''],['refresh','refresh',''],['house','home','主页'],['glass','find','搜索'],['star','fav','收藏夹'],['doc','list','名单'],['chat','chat','消息记录']].map(([ic,act,title],i)=>([2,4,6].includes(i)?'<i class="divider"></i>':'')+`<button class="${i>5?'extra':''}" title="${title|| (i===1?'前进':'刷新')}" data-action="${act}">${icon(ic,22)}${title}${i===0?' ▾':''}</button>`).join('');
+const storageKey='wx08:replies:1';
+let local={};
+try{local=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
+const replies=p=>Array.isArray(local[p.id])?local[p.id]:[];
+const address='http://tieba.baidu.com/f?kw=雾溪';
+const tabs=[['home','贴吧'],['best','精品区'],['notice','寻人启事'],['list','回来的人'],['bad','快照']];
+const brand=`<a href="#home" class="brand" aria-label="雾溪吧首页">Bai<svg viewBox="0 0 54 55" aria-hidden="true"><g fill="#2137c8"><ellipse cx="7" cy="21" rx="5.6" ry="8" transform="rotate(-23 7 21)"/><ellipse cx="19" cy="11" rx="5.8" ry="8"/><ellipse cx="34" cy="10" rx="5.6" ry="8" transform="rotate(14 34 10)"/><ellipse cx="46" cy="20" rx="5.8" ry="8" transform="rotate(23 46 20)"/><path d="M26 20Q16 20 6 38Q0 52 17 51L28 49L40 51Q53 51 47 38Q36 19 26 20"/></g><text x="11" y="46" font-family="Arial" font-size="26" font-weight="bold" letter-spacing="-1" fill="white">du</text></svg>百度<strong>贴吧</strong></a>`;
+function mast(active='home',q='',mode='all'){
+ return `<div id="mast">${brand}<form id="find"><nav>${tabs.map(([k,v])=>k===active?'<b>'+v+'</b>':link(k,v)).join(' ')}</nav><div><input name="q" aria-label="搜索本吧" value="${esc(q)}" placeholder="雾溪" maxlength="60"><button class="btn">吧内搜索</button></div><small>${[['all','按全文'],['title','按标题'],['user','按作者']].map(([k,v])=>`<label><input type="radio" name="mode" value="${k}" ${mode===k?'checked':''}>${v}</label>`).join('')}</small></form><div id="account">游客　|　${link('about','同人存档说明')}<br>${link('chat','我的消息')}　${link('list','查看名单')}</div></div>
+ <div class="crumb"><span>${link('home','贴吧首页')} &gt; ${link('home','地区吧')} &gt; <b>雾溪吧</b></span><span>${link('home','看贴')}　${link('best','精品')}　${link('list','名单')}　${link('notice','寻人网')}　${link('chat','消息')}</span></div>`;
+}
+const foot=`<footer>${link('home','返回雾溪吧')}　|　${link('about','存档说明与原片索引')}　|　${link('bad','查看网页快照')}<br>《千禧网络怪谈》同人存档 · 原作 jadespart · 剧情虚构，帖子和回帖含补写</footer>`;
+const side=`<aside><h3>本吧资料</h3><p>主题数　312<br>帖子数　4087<br>吧　主　${link('s/user/雾溪人家','雾溪人家')}</p>
+<h3>本吧收藏夹</h3>${[['doc','list','回来的人（名单）'],['glass','notice','雾溪县寻人信息网'],['star','p/fog','雾天注意事项'],['ie','bad','雾溪吧 · 网页快照'],['chat','chat','消息记录']].map(([ic,k,v])=>`<div class="sideitem">${icon(ic,15)}${link(k,v)}</div>`).join('')}
+<h3>寻人启事</h3><p>${Object.keys(notices).map(n=>link('n/'+n,n)).join(' ')}</p>
+<h3>友情提示</h3><p>从收藏夹进来的朋友，<br>请看清网页最后更新的时间。</p><p>${link('about','关于此同人存档')}</p></aside>`;
+const two=n=>String(n).padStart(2,'0');
+function board(type,arg,query=''){
+ let bad=type==='bad', search=type==='s', best=type==='best', page=type==='page'?2:1;
+ const q=query.trim().toLowerCase();
+ let rows=search?posts.filter(p=>[arg==='user'?[p.who,...p.replies.map(r=>r.who)]:arg==='title'?[p.title]:[p.title,p.who,p.body,...p.replies.flatMap(r=>[r.who,r.text])]].flat().some(x=>x.toLowerCase().includes(q))):best?posts.filter(p=>p.pin):posts.slice((page-1)*12,page*12);
+ const people=search&&arg==='all'?[...new Set([...entries.map(e=>e.name),...Object.keys(notices)])].filter(n=>n.includes(q)):[];
+ const title=best?'精品区':search?'搜索结果':bad?'���Ϫ��':'雾溪吧';
+ let out=mast(best?'best':bad?'bad':'home',query,search?arg:'all');
+ out+=`<div class="strip"><div><strong>${title}</strong><span class="counts">主题数　312　　 帖子数　4087</span></div><div>${bad?link('home','恢复正常显示'):link('bad','网页快照')}　|　${link('list','回来的人')}　|　${link('notice','寻人启事')}</div></div>`;
+ if(search)out+=`<div class="sub">“${esc(query)}”　找到 ${rows.length} 个主题　${people.length?'姓名匹配　'+people.map(n=>link('n/'+n,n)).join('　'):''}</div>`;
+ out+='<div class="layout"><section><table class="topics"><thead><tr><th>点击</th><th>回复</th><th>标　题</th><th>作者</th><th>最后回复</th></tr></thead><tbody>';
+ out+=rows.map((p,i)=>{
+ const extra=replies(p),last=extra.at(-1)||p.replies.at(-1);
+ const label=bad?({3:'我在雾里',8:'都回来了',11:'你们看见我了吗'}[i]||'��'+('���ϻ�'.repeat(i%4+1))+'�'):p.title;
+ return `<tr><td>${p.views}</td><td>${p.replies.length+extra.length}</td><td>${link('p/'+(bad&&[3,8,11].includes(i)?'glitch':p.id),label)}${p.pin?'<span class="pin">['+p.pin+']</span>':''}</td><td>${esc(bad?'����':p.who)}</td><td>11-${two(p.day)}　${esc(last.who)}</td></tr>`}).join('');
+ out+='</tbody></table>';
+ if(!rows.length)out+='<div class="empty">未找到相关帖子。 '+link('home','返回本吧')+'</div>';
+ out+=`<div class="pages">${search||best||bad?link('home','返回全部主题'):(page===1?'首页　<b>1</b>'+link('page/2','2')+link('page/2','下一页')+link('page/2','尾页'):link('home','首页')+link('home','上一页')+link('home','1')+'<b>2</b>　尾页')}</div></section>${side}</div>`;
+ return out;
+}
+function thread(p,only){
+ const extras=replies(p);
+ const floors=[{who:p.who,text:p.body},...p.replies,...extras];
+ const related=Object.keys(notices).filter(n=>(p.title+p.body+JSON.stringify(p.replies)).includes(n));
+ const markup=floors.map((r,i)=>{
+ if(only&&p.who!==r.who)return '';
+ const mine=i>p.replies.length;
+ const mins=Number(p.time.slice(0,2))*60+Number(p.time.slice(-2))+i*7;
+ const date=mine?'本机回帖':`2008-11-${two(p.day+Math.floor(mins/1440))} ${two(Math.floor(mins/60)%24)}:${two(mins%60)}`;
+ return `<div class="floor"><div class="who">${mine?esc(r.who):link('s/user/'+encodeURIComponent(r.who),r.who)}</div><div class="body">${esc(r.text)}<div class="meta">${i+1}楼　${date}${mine?`<button class="link" data-delete="${i-p.replies.length-1}">删除</button>`:''}<button class="link" data-reply="${i+1}">回复</button></div></div></div>`;
+ }).join('');
+ return mast()+`<div class="path"><b>雾溪吧</b>　主题数　312　帖子数　4087　${link('p/'+p.id+(only?'':'/only'),only?'全部楼层':'只看楼主')}</div><h1 class="thead">${esc(p.title)}</h1>${markup}
+ <div class="links">相关页面　${related.map(n=>link('n/'+n,n)).join('　')}　${link('list','回来的人')}　${link('p/fog','雾天注意事项')}　${link('home','返回本吧')}</div>
+ <div class="note">同人补写 · ${p.refs.length?'画面参考 '+p.refs.map(r=>source(...r)).join('　'):'原创吧友闲聊'}</div>
+ <form class="editor" id="reply"><b>发表回复</b>　<input name="who" placeholder="昵称（可不填）" maxlength="16"><textarea name="text" rows="4" maxlength="1000" placeholder="回复本贴…" required></textarea><button class="btn">发表回复</button>　<small id="msg">仅保存在当前浏览器，不会公开。</small></form>`;
+}
+function list(day=29){
+ return mast('list')+`<div class="paper"><h1>回来的人</h1><div class="filters">网页快照　${[21,23,27,29].map(d=>day===d?'<b>11月'+d+'日</b>':link('list/'+d,'11月'+d+'日')).join('　')}</div>
+ <div class="filters"><input id="person" type="search" placeholder="查找姓名" aria-label="查找姓名"><select aria-label="筛选状态" id="state"><option value="">全部状态</option><option>已回来</option><option>正在回来</option><option>失踪</option></select><span id="matches"></span></div>
+ <table><thead><tr><th>姓名</th><th>日期</th><th>状态</th></tr></thead><tbody id="names"></tbody></table>
+ <b>须知</b><ol>${taboo.map(t=>'<li>'+t+'</li>').join('')}</ol>
+ <div class="note">最后更新　2008年11月${day}日　03:14<br>按原片可辨认的行合并摘录，阶段快照为重构。点击姓名查看记录。苏雨另见${link('n/苏雨','寻人启事')}。</div>
+ ${[6,7,9,16,17].map(n=>source(n)).join('　')}</div>`;
+}
+function filterList(){
+ const q=$('#person').value.trim(),st=$('#state').value;
+ const found=entries.filter(e=>e.day<=snapshot&&e.name.includes(q)&&(!st||st===e.status));
+ $('#matches').textContent='共 '+found.length+' 人';
+ $('#names').innerHTML=found.map(e=>`<tr><td><a class="name" href="#n/${e.name}">${e.name}</a></td><td>11月${e.day}日</td><td>${e.status}</td></tr>`).join('')||`<tr><td colspan="3">当前快照没有匹配的行。${link('notice','查看寻人启事')}</td></tr>`;
+}
+function notice(name){
+ const e=entries.find(r=>r.name===name),info=Object.hasOwn(notices,name)?notices[name]:null;
+ let html=`<div class="notice"><header>雾溪县寻人信息网</header><nav>${link('notice','首页')} ${link('notice','寻人启事')} ${link('list','回来的人')} ${link('home','返回雾溪吧')}</nav><div class="queue">${name==='彭凯'?'彭凯　您前面还有 <b class="red">1,384</b> 人':'当前位置　首页 &gt; '+(info?'寻人启事':e?'名单记录':'最新寻人启事')}</div><article>`;
+ if(info||e){
+ const related=posts.filter(p=>[p.title,p.body,...p.replies.map(r=>r.text)].join('').includes(name));
+ html+=`<h1>${info?'寻 人 启 事':'名单记录'}</h1>${info?`<div class="photo">${icon('house',32)}图片暂时无法显示</div><b>${name}</b>，${info[1]}<p>${info[2]}</p>`:'姓名　'+name}<p style="clear:both;padding-top:16px">${e?'名单日期　2008 年 11 月 '+e.day+' 日　　状态　'+e.status:'名单状态　未核实'}</p><hr><p>相关帖子　${related.length?related.map(p=>link('p/'+p.id,p.title)).join('<br>'):'未收录'}</p><div class="note">同人整理 · ${info?source(info[3],info[4]):link('list','查看名单出处')}</div>`;
+ }else html+=`<h1>最新寻人启事</h1>${Object.entries(notices).sort((a,b)=>b[1][0]-a[1][0]).map(([n,[day]])=>`<p style="border-bottom:1px dotted #bbb"><span style="float:right;color:#555">2008-11-${two(day)}</span>${link('n/'+n,'寻人启事　'+n)}</p>`).join('')}<p class="note">剧中人物资料摘编 · 日期为剧情相关日期 · 非现实寻人平台</p>`;
+ return html+'</article></div>';
+}
+function chat(){
+ const logs=[['夜猫','09:45:35','我在雾溪吧看见你们那边的帖子了，怎么这么多人找不着？'],['小雨','09:45:36','[自动回复] 现在不在，过会儿再联系。'],['夜猫','09:45:50','那等你上线。'],['小雨','09:45:51','我在'],['夜猫','09:46:01','在就好。你看过那张寻人启事没有？'],['小雨','09:46:01','[自动回复] 现在不在，过会儿再联系。'],['小雨','09:46:01','我在'],['小雨','03:14:00','今天几号了？']];
+ return `<div class="chat"><h2>${icon('chat')} 消息记录　－　小雨（离开）</h2><section>${logs.map(([n,t,s])=>`<span>${n}　${t}</span><p>${s}</p>`).join('')}</section>　${link('n/苏雨','查看寻人启事')}　${link('p/fog','雾天注意事项')}　${link('home','返回雾溪吧')}<div class="note">　同人改写　画面参考 ${source(1,261)}</div></div>`;
+}
+function about(){
+ return mast()+`<div class="paper"><h1>关于雾溪吧</h1><p>这是根据 jadespart《千禧网络怪谈》制作的非官方同人网页。故事发生在虚构的雾溪县。这里没有真实的寻人信息，也不需要登录。</p><br><p>页面参考 B 站公开的低清预览帧。主题数和帖子数沿用第一期画面，实际收录 ${posts.length} 个主题。部分标题与短句来自画面，楼层、对话、用户名、时间与点击数均有改写或补写。名单收录 ${entries.length} 条较清晰的记录，个别字可能有误。各日期快照按所见记录重组，不能代表原片完整名单。</p><br>
+ <h3>原片索引</h3><div class="links">${[['p/school','雾溪吧与求助帖',1,224],['bad','乱码页',2,346],['p/fog','雾中提醒',2,441],['list/21','回来的人与须知',4,287],['list/21','名单摘录',6,99],['list/23','名单更新',7,38],['p/door','敲门帖',9,326],['n/苏雨','县寻人信息网',15,360],['n/陈志强','寻人启事',16,427],['list/29','新增姓名',17,285],['list','收藏夹与快照',19,625]].map(([k,v,n,t])=>link(k,v)+'　'+source(n,t)).join('<br>')}</div><p>地址栏和桌面是网页模拟界面。搜索、筛选和回帖都在本机完成，外部视频链接会打开哔哩哔哩。${link('home','回到雾溪吧')}</p></div>`;
+}
+
+
+let snapshot=29,current=null,route='',stack=[],at=-1;
+const screenEl=$('#screen'),desk=$('#desktop'),popup=$('#popup');
+function render(travel=false,reset=false){
+ let hash=location.hash.slice(1)||'home';
+ let args;
+ try{args=hash.split('/').map(decodeURIComponent)}catch{args=['home']}
+ let [k,v,w]=args;
+ if(at>=0)stack[at].top=screenEl.scrollTop;
+ if(!travel&&!reset){
+   if(at>0&&stack[at-1].hash===hash)at--;
+   else if(stack[at+1]?.hash===hash)at++;
+   else{stack.splice(++at);stack.push({hash,top:0})}
+ }
+ route=k;
+ current=posts.find(p=>p.id===v);
+ let body,title='雾溪吧_贴吧',url=address;
+ if(k==='p'&&current){body=thread(current,w==='only');title=current.title+'_雾溪吧';url='http://tieba.baidu.com/p/'+(51020935+posts.indexOf(current))}
+ else if(k==='list'){
+ snapshot=[21,23,27,29].includes(+v)?+v:29;
+ body=list(snapshot);title='回来的人';url='http://cache.wuxi.example/200811'+snapshot+'/list.htm';
+ }else if(k==='n'||k==='notice'){body=notice(k==='n'?v:'');title='雾溪县寻人信息网';url='http://xunren.wuxi.example/'+(k==='n'?encodeURIComponent(v)+'.htm':'')}
+ else if(k==='chat'){body=chat();title='消息记录';url='本地消息记录'}
+ else if(k==='about'){body=about();title='关于雾溪吧';url='about:雾溪吧'}
+ else{body=board(k,v,w);if(k==='bad'){title='����_��';url='http://cache.wuxi.example/20081121/0314.htm'}}
+ $('#app').innerHTML=body+foot;
+ $('#url').value=url;
+ document.title=title+' · 同人存档';
+ $('#caption').textContent=title+' - Microsoft Internet Explorer';
+ $('#status').textContent='完成';
+ $('#clock').title='2008年11月'+(k==='list'?snapshot:21)+'日';
+ $('#clock').lastChild.textContent=k==='bad'||k==='list'?'03:14':'15:14';
+ if(k==='list'){
+  filterList();$('#person').oninput=filterList;$('#state').onchange=filterList;
+ }
+ $('#tools [data-action=back]').disabled=at<=0;
+ $('#tools [data-action=forward]').disabled=at>=stack.length-1;
+ document.querySelectorAll('#taskbar [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===(['list','chat'].includes(k)?k:'home')));
+ screenEl.scrollTop=stack[at]?.top||0;
+ desk.classList.remove('min');
+ popup.hidden=true;
+}
+function go(h){
+ desk.classList.remove('min');
+ if(location.hash==='#'+h){render(false,true);screenEl.scrollTop=0}
+ else location.hash=h;
+}
+function search(q,mode='all'){
+ q=q.trim().slice(0,60);
+ go(!q||q==='雾溪'||q==='雾溪吧'||q===address?'home':'s/'+mode+'/'+encodeURIComponent(q));
+}
+function menu(el,m){
+ const box=el.getBoundingClientRect();
+ popup.innerHTML=menus[m].map(item=>{const [to,label]=item.split('|');return to.startsWith('!')?`<button data-action="${to.slice(1)}">${label}</button>`:link(to,label)}).join('');
+ popup.hidden=false;
+ popup.style.left=Math.min(box.left,innerWidth-popup.offsetWidth-4)+'px';
+ popup.style.top=(m==='开始'?box.top-popup.offsetHeight:box.bottom)+'px';
+}
+function save(next){
+ try{localStorage.setItem(storageKey,JSON.stringify(next));local=next;return true}catch{
+ ($('#msg')||$('#status')).textContent='本机存储不可用，内容未保存。';return false}
+}
+function act(a,el){
+ if(a==='min')desk.classList.add('min');
+ else if(a==='size')desk.classList.toggle('small');
+ else if(a==='back'||a==='forward'){
+ const dest=at+(a==='back'?-1:1);
+ if(stack[dest]){stack[at].top=screenEl.scrollTop;at=dest;history.replaceState(null,'','#'+stack[at].hash);const y=stack[at].top;render(true);screenEl.scrollTop=y}
+ }else if(a==='refresh')render(false,true);
+ else if(a==='fav')menu(el,'收藏夹');
+ else if(a==='find'){const input=$('#find input')||$('#url');input.focus();input.select()}
+ else if(a==='clear'){if(confirm('清除这个浏览器里保存的所有雾溪吧回帖？')&&save({}))render(false,true)}
+ else go(a);
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,a');
+ popup.hidden=true;
+ if(!el)return;
+ const d=el.dataset;
+ if(d.go)go(d.go);
+ if(d.menu)menu(el,d.menu);
+ if(d.action)act(d.action,el);
+ if(d.reply){const input=$('#reply textarea');input.value='回复 '+d.reply+'楼　'+input.value;input.focus()}
+ if(d.delete!==undefined&&current){
+ const next=replies(current).filter((_,i)=>i!==+d.delete);
+ if(save({...local,[current.id]:next}))render(false,true);
+ }
+ if(el.hash&&(el.hash===location.hash||el.hash==='#home'&&!location.hash)){desk.classList.remove('min');screenEl.scrollTop=0}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const form=e.target,fd=new FormData(form);
+ if(form.id==='find')search(fd.get('q'),fd.get('mode')||'all');
+ if(form.id==='address'){
+ const val=$('#url').value;
+ if(val===$('#url').defaultValue||val===address)go('home');
+ else if(val.startsWith('http://tieba.baidu.com/p/')&&posts[Number(val.split('/').at(-1))-51020935])go('p/'+posts[Number(val.split('/').at(-1))-51020935].id);
+ else if(val.startsWith('http://cache.wuxi.example/'))go(val.includes('0314')?'bad':'list/'+val.slice(-11,-9));
+ else if(val.startsWith('http://xunren.wuxi.example/'))go(val.endsWith('.htm')?'n/'+val.split('/').at(-1).slice(0,-4):'notice');
+ else search(val)
+ }
+ if(form.id==='reply'&&current){
+ const text=fd.get('text').trim(),who=fd.get('who').trim()||'游客';
+ if(!text){$('#msg').textContent='请填写回帖内容。';return}
+ if(!save({...local,[current.id]:[...replies(current),{who,text}]}))return;
+ if(location.hash.endsWith('/only'))history.replaceState(null,'','#p/'+current.id);
+ stack[at].hash=location.hash.slice(1);
+ render(false,true);$('#reply').previousElementSibling.scrollIntoView({block:'center'});
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){popup.hidden=true;desk.classList.remove('min')}});
+window.addEventListener('hashchange',()=>render());
+render();
+</script>
+</body></html>
