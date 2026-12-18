@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
 
 
 
-        destination: "https://exploration-competitive-sink-laugh.trycloudflare.com/:path*",
+        destination: "https://herbs-king-indicators-retailers.trycloudflare.com/:path*",
 
 
 

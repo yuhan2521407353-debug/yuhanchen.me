@@ -78,7 +78,7 @@ test("only the exact frontdesk host proxies to the authenticated origin, without
 
 
 
-  assert.match(source, /https:\/\/exploration-competitive-sink-laugh\.trycloudflare\.com\/:path\*/);
+  assert.match(source, /https:\/\/herbs-king-indicators-retailers\.trycloudflare\.com\/:path\*/);
 
 
 
